@@ -81,6 +81,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 10px;
+    gap: 8px;
   }
 
   .brand {
@@ -90,43 +91,46 @@
     font-weight: 700;
     font-size: 17px;
     color: var(--text);
+    flex: 1;
+    min-width: 0;
   }
 
-  .brand-icon {
-    font-size: 22px;
-  }
+  .brand-icon { font-size: 22px; }
+  .header-actions { display: flex; gap: 6px; }
 
-  .refresh-btn {
+  .icon-btn {
     background: var(--surface-2);
     border: none;
     color: var(--text);
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    font-size: 18px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease;
-  }
-
-  .refresh-btn:active {
-    transform: scale(0.92);
-  }
-
-  .refresh-btn.spinning svg {
-    animation: spin 1s linear infinite;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  .search-box {
+    transition: transform 0.15s ease;
     position: relative;
-    margin-bottom: 10px;
   }
+
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.spinning svg { animation: spin 1s linear infinite; }
+
+  .icon-btn.has-filter::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    border: 2px solid var(--surface-2);
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .search-box { position: relative; margin-bottom: 10px; }
 
   .search-box input {
     width: 100%;
@@ -140,9 +144,7 @@
     transition: border-color 0.2s;
   }
 
-  .search-box input:focus {
-    border-color: var(--primary);
-  }
+  .search-box input:focus { border-color: var(--primary); }
 
   .search-box::before {
     content: "🔍";
@@ -179,14 +181,40 @@
   }
 
   .chip:active { transform: scale(0.95); }
+  .chip.active { background: var(--primary); color: white; }
 
-  .chip.active {
-    background: var(--primary);
-    color: white;
+  main { padding: 12px 14px 80px; }
+
+  .active-filter-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
   }
 
-  main {
-    padding: 12px 14px 80px;
+  .active-filter-bar.show { display: flex; }
+  .active-filter-bar .label { font-weight: 600; }
+
+  .active-filter-bar .names {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .active-filter-bar .clear {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    font-weight: 700;
   }
 
   .status-bar {
@@ -208,10 +236,7 @@
     transition: box-shadow 0.2s;
   }
 
-  .event-card:active {
-    box-shadow: var(--shadow-lg);
-  }
-
+  .event-card:active { box-shadow: var(--shadow-lg); }
   .event-card.confirmed { border-left-color: var(--confirmed); }
   .event-card.pending { border-left-color: var(--pending); }
   .event-card.tentative { border-left-color: var(--tentative); }
@@ -234,40 +259,12 @@
     flex-shrink: 0;
   }
 
-  .event-date .day-num {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--text);
-  }
+  .event-date .day-num { font-size: 20px; font-weight: 700; line-height: 1; color: var(--text); }
+  .event-date .day-name { font-size: 10px; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+  .event-date .month { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 1px; }
 
-  .event-date .day-name {
-    font-size: 10px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 2px;
-    font-weight: 600;
-  }
-
-  .event-date .month {
-    font-size: 10px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-top: 1px;
-  }
-
-  .event-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .event-title {
-    font-weight: 600;
-    color: var(--text);
-    font-size: 15px;
-    margin-bottom: 3px;
-    line-height: 1.3;
-  }
+  .event-info { flex: 1; min-width: 0; }
+  .event-title { font-weight: 600; color: var(--text); font-size: 15px; margin-bottom: 3px; line-height: 1.3; }
 
   .event-meta {
     font-size: 13px;
@@ -278,11 +275,7 @@
     flex-wrap: wrap;
   }
 
-  .event-meta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-  }
+  .event-meta span { display: inline-flex; align-items: center; gap: 3px; }
 
   .event-badge {
     display: inline-block;
@@ -310,9 +303,7 @@
     border-top-color: var(--border);
   }
 
-  .details-inner {
-    padding: 12px 14px 14px;
-  }
+  .details-inner { padding: 12px 14px 14px; }
 
   .detail-row {
     display: flex;
@@ -334,16 +325,8 @@
     padding-top: 1px;
   }
 
-  .detail-value {
-    color: var(--text);
-    flex: 1;
-    word-break: break-word;
-  }
-
-  .detail-value.empty {
-    color: var(--text-muted);
-    font-style: italic;
-  }
+  .detail-value { color: var(--text); flex: 1; word-break: break-word; }
+  .detail-value.empty { color: var(--text-muted); font-style: italic; }
 
   .day-separator {
     margin: 16px 0 8px;
@@ -363,15 +346,8 @@
     color: var(--text-muted);
   }
 
-  .empty-state .icon {
-    font-size: 48px;
-    margin-bottom: 12px;
-    opacity: 0.5;
-  }
-
-  .empty-state .msg {
-    font-size: 15px;
-  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+  .empty-state .msg { font-size: 15px; }
 
   .loading-spinner {
     display: inline-block;
@@ -384,9 +360,7 @@
     margin-bottom: 12px;
   }
 
-  .error {
-    color: var(--cancelled);
-  }
+  .error { color: var(--cancelled); }
 
   .toast {
     position: fixed;
@@ -410,6 +384,128 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+
+  .modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    z-index: 51;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+  }
+
+  @media (min-width: 640px) {
+    .modal {
+      max-width: 480px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      border-radius: 20px;
+      bottom: 20px;
+      max-height: 70vh;
+    }
+    .modal.show { transform: translateX(-50%) translateY(0); }
+  }
+
+  .modal.show { transform: translateY(0); }
+
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 10px auto 6px;
+  }
+
+  .modal-header {
+    padding: 8px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-title { font-size: 17px; font-weight: 700; color: var(--text); }
+
+  .modal-clear {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  .modal-clear:active { background: var(--surface-2); }
+  .modal-clear:disabled { color: var(--text-muted); opacity: 0.5; cursor: default; }
+
+  .modal-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: flex-start;
+  }
+
+  .person-chip {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 2px solid transparent;
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .person-chip:active { transform: scale(0.95); }
+  .person-chip.selected { background: var(--primary); color: white; }
+  .person-chip .check { display: none; font-size: 12px; font-weight: 700; }
+  .person-chip.selected .check { display: inline; }
+
+  .modal-footer { padding: 12px 18px 16px; border-top: 1px solid var(--border); }
+
+  .modal-apply {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .modal-apply:active { opacity: 0.85; }
 </style>
 </head>
 <body>
@@ -420,14 +516,24 @@
       <span class="brand-icon">🎵</span>
       <span>Tesoro Eventos</span>
     </div>
-    <button class="refresh-btn" id="refreshBtn" aria-label="Refrescar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
-        <path d="M21 3v5h-5"></path>
-        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
-        <path d="M3 21v-5h5"></path>
-      </svg>
-    </button>
+    <div class="header-actions">
+      <button class="icon-btn" id="personalBtn" aria-label="Filtrar por personal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="refreshBtn" aria-label="Refrescar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+          <path d="M3 21v-5h5"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <div class="search-box">
@@ -445,6 +551,12 @@
 </header>
 
 <main>
+  <div class="active-filter-bar" id="activeFilterBar">
+    <span class="label">👥</span>
+    <span class="names" id="activeFilterNames"></span>
+    <button class="clear" id="clearPersonalFilter" aria-label="Quitar filtro">✕</button>
+  </div>
+
   <div class="status-bar">
     <span id="resultCount">Cargando...</span>
     <span id="lastUpdate"></span>
@@ -457,12 +569,26 @@
   </div>
 </main>
 
+<div class="modal-backdrop" id="modalBackdrop"></div>
+<div class="modal" id="personalModal">
+  <div class="modal-handle"></div>
+  <div class="modal-header">
+    <div class="modal-title">Filtrar por personal</div>
+    <button class="modal-clear" id="modalClearBtn" disabled>Limpiar</button>
+  </div>
+  <div class="modal-body" id="personalList"></div>
+  <div class="modal-footer">
+    <button class="modal-apply" id="modalApplyBtn">Aplicar</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwsWlhlSWWJ7PMFf16aIOazT9Xmq8FxS45kSSosOCsyRExqeHga0-nnOy3cxaHXDubh/exec';
   const CACHE_KEY = 'tesoro_eventos_cache_v1';
   const CACHE_TIME_KEY = 'tesoro_eventos_cache_time_v1';
+  const PERSONAL_FILTER_KEY = 'tesoro_eventos_personal_filter_v1';
 
   const MESES = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
   const MESES_LARGO = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -471,6 +597,8 @@
   let allEvents = [];
   let currentFilter = 'proximos';
   let currentSearch = '';
+  let selectedPersonal = new Set();
+  let pendingPersonal = new Set();
 
   function getEstadoClass(estado) {
     if (!estado) return '';
@@ -517,13 +645,34 @@
     setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  function parsePersonal(str) {
+    if (!str) return [];
+    return String(str)
+      .split(/[,\/]| y |\+/i)
+      .map(s => s.trim())
+      .filter(s => s.length > 0 && s.length < 30);
+  }
+
+  function getAllPersonalNames() {
+    const set = new Set();
+    allEvents.forEach(ev => {
+      parsePersonal(ev.personal).forEach(n => set.add(n));
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'es'));
+  }
+
+  function eventMatchesPersonal(ev) {
+    if (selectedPersonal.size === 0) return true;
+    const names = parsePersonal(ev.personal);
+    return names.some(n => selectedPersonal.has(n));
+  }
+
   function renderEvents() {
     const list = document.getElementById('eventsList');
     const count = document.getElementById('resultCount');
 
     let filtered = allEvents.slice();
 
-    // Filtro por estado
     if (currentFilter === 'proximos') {
       filtered = filtered.filter(e => !isPast(e.fecha));
     } else if (currentFilter === 'pasados') {
@@ -532,7 +681,8 @@
       filtered = filtered.filter(e => getEstadoClass(e.estado) === currentFilter);
     }
 
-    // Filtro por búsqueda
+    filtered = filtered.filter(eventMatchesPersonal);
+
     if (currentSearch) {
       const q = currentSearch.toLowerCase();
       filtered = filtered.filter(e =>
@@ -544,9 +694,7 @@
       );
     }
 
-    count.textContent = filtered.length === 1
-      ? '1 evento'
-      : `${filtered.length} eventos`;
+    count.textContent = filtered.length === 1 ? '1 evento' : `${filtered.length} eventos`;
 
     if (filtered.length === 0) {
       list.innerHTML = `
@@ -618,11 +766,86 @@
     headerEl.parentElement.classList.toggle('expanded');
   }
 
+  function updatePersonalIndicator() {
+    const btn = document.getElementById('personalBtn');
+    const bar = document.getElementById('activeFilterBar');
+    const names = document.getElementById('activeFilterNames');
+
+    if (selectedPersonal.size > 0) {
+      btn.classList.add('has-filter');
+      bar.classList.add('show');
+      names.textContent = Array.from(selectedPersonal).join(', ');
+    } else {
+      btn.classList.remove('has-filter');
+      bar.classList.remove('show');
+    }
+  }
+
+  function savePersonalFilter() {
+    localStorage.setItem(PERSONAL_FILTER_KEY, JSON.stringify(Array.from(selectedPersonal)));
+  }
+
+  function loadPersonalFilter() {
+    const raw = localStorage.getItem(PERSONAL_FILTER_KEY);
+    if (raw) {
+      try {
+        selectedPersonal = new Set(JSON.parse(raw));
+      } catch(e) {}
+    }
+  }
+
+  function openPersonalModal() {
+    pendingPersonal = new Set(selectedPersonal);
+
+    const list = document.getElementById('personalList');
+    const names = getAllPersonalNames();
+
+    if (names.length === 0) {
+      list.innerHTML = '<div style="color:var(--text-muted);text-align:center;width:100%;padding:20px;">Aún no hay personal cargado en la agenda</div>';
+    } else {
+      list.innerHTML = names.map(n => `
+        <button class="person-chip ${pendingPersonal.has(n) ? 'selected' : ''}" data-name="${escapeHtml(n)}">
+          <span class="check">✓</span>
+          ${escapeHtml(n)}
+        </button>
+      `).join('');
+    }
+
+    updateModalClearButton();
+    document.getElementById('modalBackdrop').classList.add('show');
+    document.getElementById('personalModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePersonalModal() {
+    document.getElementById('modalBackdrop').classList.remove('show');
+    document.getElementById('personalModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function updateModalClearButton() {
+    document.getElementById('modalClearBtn').disabled = pendingPersonal.size === 0;
+  }
+
+  function applyPersonalFilter() {
+    selectedPersonal = new Set(pendingPersonal);
+    savePersonalFilter();
+    updatePersonalIndicator();
+    renderEvents();
+    closePersonalModal();
+  }
+
+  function clearPersonalFilter() {
+    selectedPersonal = new Set();
+    savePersonalFilter();
+    updatePersonalIndicator();
+    renderEvents();
+  }
+
   async function loadEvents(forceRefresh = false) {
     const list = document.getElementById('eventsList');
     const refreshBtn = document.getElementById('refreshBtn');
 
-    // Mostrar cache primero si existe
     if (!forceRefresh) {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
@@ -675,7 +898,6 @@
     document.getElementById('lastUpdate').textContent = `Actualizado ${hh}:${mm}`;
   }
 
-  // Eventos UI
   document.getElementById('refreshBtn').addEventListener('click', () => loadEvents(true));
 
   document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -685,14 +907,38 @@
 
   document.getElementById('filters').addEventListener('click', (e) => {
     if (e.target.classList.contains('chip')) {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.filters .chip').forEach(c => c.classList.remove('active'));
       e.target.classList.add('active');
       currentFilter = e.target.dataset.filter;
       renderEvents();
     }
   });
 
-  // Pull-to-refresh básico para mobile
+  document.getElementById('personalBtn').addEventListener('click', openPersonalModal);
+  document.getElementById('modalBackdrop').addEventListener('click', closePersonalModal);
+  document.getElementById('modalApplyBtn').addEventListener('click', applyPersonalFilter);
+  document.getElementById('modalClearBtn').addEventListener('click', () => {
+    pendingPersonal.clear();
+    document.querySelectorAll('.person-chip').forEach(c => c.classList.remove('selected'));
+    updateModalClearButton();
+  });
+
+  document.getElementById('personalList').addEventListener('click', (e) => {
+    const chip = e.target.closest('.person-chip');
+    if (!chip) return;
+    const name = chip.dataset.name;
+    if (pendingPersonal.has(name)) {
+      pendingPersonal.delete(name);
+      chip.classList.remove('selected');
+    } else {
+      pendingPersonal.add(name);
+      chip.classList.add('selected');
+    }
+    updateModalClearButton();
+  });
+
+  document.getElementById('clearPersonalFilter').addEventListener('click', clearPersonalFilter);
+
   let touchStartY = 0;
   document.addEventListener('touchstart', e => {
     if (window.scrollY === 0) touchStartY = e.touches[0].clientY;
@@ -705,7 +951,8 @@
     touchStartY = 0;
   }, { passive: true });
 
-  // Carga inicial
+  loadPersonalFilter();
+  updatePersonalIndicator();
   loadEvents();
 </script>
 
